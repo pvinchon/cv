@@ -20,17 +20,34 @@ const cv = {
     title: "Personal projects",
     entries: [
       {
+        from: "Oct 2026",
+        to: "now",
+        duration: "2 mo",
+        name: "BaaBaa.ie",
+        url: "https://baabaa.ie",
+        bullets: [
+          `Search for every Tusla-registered crèche, childminder and after-school service
+           in Ireland, by Eircode or address. A monthly job rebuilds the directory from the
+           Tusla register and places each service on the map.`,
+          `Childcares keep their waitlist online instead of on paper. Parents apply online
+           or through a QR-code poster, and are asked from time to time if they are still
+           looking, so stale applications close on their own.`,
+        ],
+        stack: ["Rust", "PostgreSQL", "PostGIS", "Google Maps", "Cloud Run"],
+      },
+      {
         from: "Sep 2025",
         to: "now",
-        duration: "1 yr 2 mo",
+        duration: "1 yr 3 mo",
         name: "LittleLamb.ie",
         url: "https://littlelamb.ie",
         bullets: [
-          `Compliance platform that keeps the records a Tusla inspection asks for in one
-           place: children, staff vetting and qualifications, incidents, complaints,
-           insurance, medication, fire drills and attendance.`,
-          `A readiness dashboard groups what is missing by the regulation it breaches, so
-           a gap reads as the requirement it fails rather than an empty field.`,
+          `Keeps the records an Irish childcare must hold for Tusla in one place: children,
+           staff, incidents, complaints, policies, insurance and fire drills. Parents get
+           their own sign-in to fill in their child’s details, sign policies and
+           acknowledge incidents.`,
+          `Checks those records against the Early Years Regulations and lists what is
+           missing, such as a child’s file or a fire drill, before an inspector finds it.`,
         ],
         stack: ["Go", "GraphQL", "SvelteKit", "PostgreSQL", "Cloud Run"],
       },
