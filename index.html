@@ -2,7 +2,7 @@
 <title>Philippe Hosey Vinchon CV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <style type="text/tailwindcss">
 @theme {
@@ -24,8 +24,8 @@
   --text-name--line-height: 1.08;
   --text-section: 15pt;
   --text-section--line-height: 1.2;
-  --text-lead: 10.5pt;
-  --text-lead--line-height: 1.62;
+  --text-lead: 9.8pt;
+  --text-lead--line-height: 1.5;
   --text-h2: 11.5pt;
   --text-h2--line-height: 1.25;
   --text-org: 9pt;
@@ -35,7 +35,6 @@
   --text-meta: 7.4pt;
   --text-meta--line-height: 1.5;
 
-  --spacing-rail: 6.5rem;
 }
 
 @layer base {
@@ -45,6 +44,7 @@
     background: var(--color-desk);
     color: var(--color-body);
     font-size: var(--text-body);
+    font-weight: 450;
     line-height: var(--text-body--line-height);
     -webkit-font-smoothing: antialiased;
   }
@@ -66,7 +66,7 @@
     }
   }
 
-  .bullets { list-style: "\2013\2002"; padding-left: 0.95rem; }
+  .bullets { list-style: disc; padding-left: 1rem; }
   .bullets > li::marker { color: var(--color-faint); }
 }
 
@@ -94,27 +94,37 @@
 <script src="content.js"></script>
 <script>
 const link = (href) =>
-  `<a class="text-accent" href="${href}">${href.replace(/^(https?:\/\/|mailto:)/, "")}</a>`;
+  `<a href="${href}">${href.replace(/^(https?:\/\/|mailto:)/, "")}</a>`;
 
+// Dates sit in the same text flow as the role: a separate date column gets read
+// as one block by PDF parsers, attaching one job's dates to another.
+const bullets = (list) =>
+  `<ul class="bullets mt-1.5 flex flex-col gap-0.5">${list.map((b) => `<li>${b}</li>`).join("")}</ul>`;
+
+// `newPage` closes the current A4 sheet and opens the next one mid-section.
 const entry = (e, gap) => `
-  <article class="${gap} grid grid-cols-[theme(spacing.rail)_1fr] gap-x-7 break-inside-avoid">
-    <div class="pt-1.5 text-meta tabular-nums text-muted">
-      ${e.from}<br>${e.to}
-      <span class="mt-1 block text-faint">${e.duration}</span>
-    </div>
-    <div class="min-w-0">
-      <h3 class="text-h2 font-bold tracking-tight text-ink">
-        ${e.name}
-        ${e.url ? `<span class="text-org font-normal text-muted">${e.note ? `${e.note} ` : ""}&middot; ${link(e.url)}</span>` : ""}
-      </h3>
-      ${e.role ? `<p class="mt-0.5 text-org font-semibold">${e.role}</p>` : ""}
-      ${e.bullets ? `<ul class="bullets mt-2 flex flex-col gap-1">${e.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>` : ""}
-      ${e.text ? `<p class="mt-2">${e.text}</p>` : ""}
-      ${e.stack ? `<p class="mt-2 text-meta text-muted">${e.stack.join(" &middot; ")}</p>` : ""}
-    </div>
+  ${e.newPage ? `</section></div><div class="sheet"><section>` : ""}
+  <article class="${e.newPage ? "" : gap} break-inside-avoid">
+    <h3 class="text-h2 font-bold tracking-tight text-ink">
+      ${e.url ? `<a href="${e.url}">${e.name}</a>` : e.name}
+      ${e.note ? `<span class="text-org font-normal text-muted">${e.note}</span>` : ""}
+    </h3>
+    <p class="mt-0.5 text-org">
+      ${e.role ? `<span class="font-semibold">${e.role}</span> | ` : ""}
+      <span class="tabular-nums text-muted">${e.from} - ${e.to} (${e.duration})${e.ending ? ` | ${e.ending}` : ""}</span>
+    </p>
+    ${e.bullets ? bullets(e.bullets) : ""}
+    ${e.text ? `<p class="mt-1.5">${e.text}</p>` : ""}
   </article>`;
 
-const entries = (list, gap) => list.map((e, i) => entry(e, i ? gap : "")).join("");
+const heading = (title) =>
+  `<h2 class="mb-3 border-b border-gray-200 pb-1.5 text-meta font-semibold uppercase tracking-[0.25em] text-muted">${title}</h2>`;
+
+const section = (s) => `
+  <section class="mt-10">
+    ${heading(s.title)}
+    ${s.entries.map((e, i) => entry(e, i ? "mt-4" : "")).join("")}
+  </section>`;
 
 document.getElementById("cv").innerHTML = `
   <div class="sheet">
@@ -126,24 +136,22 @@ document.getElementById("cv").innerHTML = `
       <div class="text-meta tabular-nums leading-[1.9] text-muted text-right">
         ${cv.location}<br>
         ${link(`mailto:${cv.email}`)}<br>
-        ${cv.phone}<br>
+        ${cv.phone}
       </div>
     </header>
 
-    <div class="mt-10 flex flex-col gap-4 text-lead">
-      ${cv.intro.map((p) => `<p>${p}</p>`).join("")}
-    </div>
+    <p class="mt-6">${cv.summary.join(" ")}</p>
 
-    <section class="mt-12">
-      <h2 class="mb-4 text-section font-extrabold tracking-[-0.03em] text-ink">${cv.projects.title}</h2>
-      ${entries(cv.projects.entries, "mt-6")}
-    </section>
-  </div>
+    <dl class="mt-4 grid grid-cols-[max-content_1fr] gap-x-4 text-meta text-muted">
+      ${cv.skills.map(([k, v]) => `<dt class="font-semibold text-ink">${k}</dt><dd>${v}</dd>`).join("")}
+    </dl>
 
-  <div class="sheet">
-    <section>
-      <h2 class="mb-3 text-section font-extrabold tracking-[-0.03em] text-ink">${cv.experience.title}</h2>
-      ${entries(cv.experience.entries, "mt-4")}
+    ${section(cv.experience)}
+    ${section(cv.projects)}
+
+    <section class="mt-10 break-inside-avoid">
+      ${heading(cv.talks.title)}
+      ${bullets(cv.talks.entries)}
     </section>
   </div>`;
 </script>
