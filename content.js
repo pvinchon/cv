@@ -13,10 +13,12 @@ const cv = {
   ],
 
   skills: [
-    ["Languages", "Scala, Kotlin, TypeScript, Go, Rust, Python"],
-    ["Data & storage", "PostgreSQL, Elasticsearch, Spark, Redis"],
+    ["Languages", "Scala, Kotlin, TypeScript, Go, Rust, Python, Ruby, PHP"],
+    ["Frameworks & libraries", "Play, http4s, Cats, ZIO, Spring Boot, Arrow, Rails, SvelteKit, Vue, Angular"],
+    ["APIs", "REST, GraphQL"],
+    ["Data & storage", "PostgreSQL, Elasticsearch, Redis, MongoDB, Firestore, Spark"],
     ["AI", "LLMs, RAG, embeddings, evals, PyTorch"],
-    ["Cloud & infrastructure", "GCP, AWS, Kubernetes"],
+    ["Cloud & infrastructure", "GCP, AWS, Docker, Kubernetes"],
     ["Spoken", "English, French"],
   ],
 
@@ -27,7 +29,9 @@ const cv = {
         from: "Jan 2025",
         to: "Oct 2026",
         duration: "1 yr 10 mo",
+        ending: "Redundancy",
         name: "Spoak",
+        stack: ["Scala", "Play", "Cats", "Python", "PyTorch", "JavaScript", "Vue", "PostgreSQL", "Elasticsearch", "Docker", "GCP"],
         role: "Staff Software Engineer",
         bullets: [
           `Rebuilt product search independently using image and text embeddings, upgrading Elasticsearch, building a CLIP embedding service, and benchmarking models and GPU configurations to balance latency and cost.`,
@@ -41,6 +45,7 @@ const cv = {
         to: "Jan 2025",
         duration: "1 yr 4 mo",
         name: "Utmost",
+        stack: ["Kotlin", "Spring Boot", "GraphQL"],
         note: "(now Beeline)",
         role: "Senior Software Engineer",
         bullets: [
@@ -54,6 +59,7 @@ const cv = {
         to: "Jul 2023",
         duration: "1 yr 8 mo",
         name: "Thrive Global",
+        stack: ["Kotlin", "Spring Boot", "Arrow", "GraphQL", "PostgreSQL", "Redis", "Docker"],
         role: "Senior Software Engineer | Team Lead",
         bullets: [
           `Designed video discovery as server-driven UI, where the backend sends the page layout and fills it per user and season, with genre, trending and personalised rows.`,
@@ -63,11 +69,13 @@ const cv = {
         ],
       },
       {
+        newPage: true,
         from: "Jun 2020",
         to: "Nov 2021",
         duration: "1 yr 6 mo",
         ending: "Contract",
         name: "TD Securities",
+        stack: ["Scala", "Spark", "MongoDB"],
         role: "Senior Software Engineer",
         bullets: [
           `Contributed to a Spark framework that ran other teams’ daily aggregation jobs from their mappings.`,
@@ -76,11 +84,11 @@ const cv = {
         ],
       },
       {
-        newPage: true,
         from: "Aug 2018",
         to: "May 2020",
         duration: "1 yr 10 mo",
         name: "Flow Commerce",
+        stack: ["Scala", "Play", "Cats", "REST", "Docker", "Kubernetes", "AWS"],
         note: "(now Global-e)",
         role: "Senior Software Engineer | Team Lead",
         bullets: [
@@ -97,6 +105,7 @@ const cv = {
         role: "Software Engineer",
         text: `Gilt, Intercom, Commodity Vectors, PropelAd, Wengo and PAP.fr. Lecturer at
                the National College of Ireland.`,
+        stack: ["Scala", "Play", "http4s", "Cats", "Ruby", "Rails", "PHP", "JavaScript", "Angular", "REST", "Docker"],
       },
     ],
   },
@@ -109,6 +118,7 @@ const cv = {
         to: "now",
         duration: "2 mo",
         name: "BaaBaa.ie",
+        stack: ["Rust", "Docker", "GCP"],
         url: "https://baabaa.ie",
         bullets: [
           `Built a map of every Tusla-registered childcare service in Ireland, with online waitlists that automatically expire stale applications. Shaped by research with 150+ parents and 20 providers.`,
@@ -120,6 +130,7 @@ const cv = {
         to: "now",
         duration: "1 yr 3 mo",
         name: "LittleLamb.ie",
+        stack: ["Go", "GraphQL", "TypeScript", "SvelteKit", "PostgreSQL", "Stripe", "Docker", "GCP"],
         url: "https://littlelamb.ie",
         bullets: [
           `Built childcare compliance software in Go and SvelteKit, covering children, staff, incidents, complaints, policies, fire drills and insurance, with a parent portal for signatures and acknowledgements.`,
@@ -133,6 +144,7 @@ const cv = {
         duration: "1 yr 8 mo",
         ending: "Discontinued, code public on GitHub",
         name: "Nok.ie",
+        stack: ["Scala", "ZIO", "GraphQL", "TypeScript", "SvelteKit", "Firestore", "Docker", "GCP"],
         url: "https://github.com/nokdotie",
         bullets: [
           `Aggregated every Irish property for sale in Scala and ZIO, with energy ratings and past sale prices. Fetched tens of thousands of listings daily for thousands of monthly users, for under €25 a month.`,
@@ -144,9 +156,14 @@ const cv = {
   talks: {
     title: "Talks",
     entries: [
-      `“Starting a business alone, with nothing, using Scala, ZIO, GitHub and GCP”,
-       Scala in the City, 2023`,
-      `“Scala to Rust: one game at a time”, Rust GameDev WG, 2020`,
+      {
+        text: `“Starting a business alone, with nothing, using Scala, ZIO, GitHub and GCP”,
+               Scala in the City, 2023`,
+      },
+      {
+        text: `“Scala to Rust: one game at a time”, Rust GameDev WG, 2020`,
+        url: "https://youtu.be/wvOb7StCYJw?t=3132",
+      },
     ],
   },
 };

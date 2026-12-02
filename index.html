@@ -108,11 +108,13 @@ const entry = (e, gap) => `
     <h3 class="text-h2 font-bold tracking-tight text-ink">
       ${e.url ? `<a href="${e.url}">${e.name}</a>` : e.name}
       ${e.note ? `<span class="text-org font-normal text-muted">${e.note}</span>` : ""}
+      ${e.url ? `<span class="text-org font-normal text-muted">&middot; ${link(e.url)}</span>` : ""}
     </h3>
     <p class="mt-0.5 text-org">
       ${e.role ? `<span class="font-semibold">${e.role}</span> | ` : ""}
       <span class="tabular-nums text-muted">${e.from} - ${e.to} (${e.duration})${e.ending ? ` | ${e.ending}` : ""}</span>
     </p>
+    ${e.stack ? `<p class="mt-0.5 text-org"><span class="font-semibold text-ink">Stack:</span> ${e.stack.join(", ")}</p>` : ""}
     ${e.bullets ? bullets(e.bullets) : ""}
     ${e.text ? `<p class="mt-1.5">${e.text}</p>` : ""}
   </article>`;
@@ -121,7 +123,7 @@ const heading = (title) =>
   `<h2 class="mb-3 border-b border-gray-200 pb-1.5 text-meta font-semibold uppercase tracking-[0.25em] text-muted">${title}</h2>`;
 
 const section = (s) => `
-  <section class="mt-10">
+  <section class="mt-8">
     ${heading(s.title)}
     ${s.entries.map((e, i) => entry(e, i ? "mt-4" : "")).join("")}
   </section>`;
@@ -149,9 +151,9 @@ document.getElementById("cv").innerHTML = `
     ${section(cv.experience)}
     ${section(cv.projects)}
 
-    <section class="mt-10 break-inside-avoid">
+    <section class="mt-8 break-inside-avoid">
       ${heading(cv.talks.title)}
-      ${bullets(cv.talks.entries)}
+      ${bullets(cv.talks.entries.map((t) => (t.url ? `${t.text} &middot; ${link(t.url)}` : t.text)))}
     </section>
   </div>`;
 </script>
